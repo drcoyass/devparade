@@ -250,7 +250,8 @@
     "2185608e138a",
     "c6fde3d9bce6",
     "4a85ddd2f7af",
-    "4c5a77cdbaf7"
+    "4c5a77cdbaf7",
+    "b7ccf92c3cfe"
   ],
   "scores": {
     "a33a173ca5cc": {
@@ -1256,6 +1257,10 @@
     "4c5a77cdbaf7": {
       "score": 69,
       "posted_at": "2026-12-02T18:13:31.025323+09:00"
+    },
+    "b7ccf92c3cfe": {
+      "score": 60,
+      "posted_at": "2026-12-03T02:42:51.514087+09:00"
     }
   },
   "cycle": 1
