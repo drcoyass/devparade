@@ -256,7 +256,8 @@
     "ef0e2e7ddffb",
     "ec897baf7925",
     "6d7744127966",
-    "83cbaa5ddeab"
+    "83cbaa5ddeab",
+    "ce0100c8f29a"
   ],
   "scores": {
     "a33a173ca5cc": {
@@ -1286,6 +1287,10 @@
     "83cbaa5ddeab": {
       "score": 60,
       "posted_at": "2026-12-05T12:44:21.157310+09:00"
+    },
+    "ce0100c8f29a": {
+      "score": 60,
+      "posted_at": "2026-12-06T04:25:41.727173+09:00"
     }
   },
   "cycle": 1
