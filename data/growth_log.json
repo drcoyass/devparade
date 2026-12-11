@@ -1,13 +1,6 @@
 {
   "runs": [
     {
-      "date": "2026-11-07 05:26",
-      "followers": 90,
-      "target_likes": 6,
-      "brand_likes": 0,
-      "member_rts": 4
-    },
-    {
       "date": "2026-11-07 19:42",
       "followers": 93,
       "target_likes": 6,
@@ -699,14 +692,17 @@
       "target_likes": 6,
       "brand_likes": 0,
       "member_rts": 0
+    },
+    {
+      "date": "2026-12-12 05:08",
+      "followers": 103,
+      "target_likes": 6,
+      "brand_likes": 0,
+      "member_rts": 0
     }
   ],
   "liked_users": [],
   "followers_history": [
-    {
-      "date": "2026-11-20 21:12",
-      "count": 96
-    },
     {
       "date": "2026-11-21 03:51",
       "count": 96
@@ -941,6 +937,10 @@
     },
     {
       "date": "2026-12-11 16:06",
+      "count": 103
+    },
+    {
+      "date": "2026-12-12 05:08",
       "count": 103
     }
   ]
