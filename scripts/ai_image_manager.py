@@ -36,30 +36,78 @@ AI_IMAGE_PROMPTS = [
 ]
 
 
+def _history_path():
+    return _BASE_DIR / "data" / "ai_image_history.json"
+
+
+def _load_image_history():
+    try:
+        import json
+        p = _history_path()
+        if p.exists():
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                return data
+    except Exception:
+        pass
+    return []
+
+
+def _save_image_history(history):
+    try:
+        import json
+        p = _history_path()
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(history[-200:], ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e:
+        print(f"⚠️ 画像履歴の保存に失敗: {e}")
+
+
 def get_random_ai_image(tweet_text=""):
     """
     ツイート内容に最も適したAI画像をストックから取得。
-    マッチしない場合はランダムに1枚選択。
+    2026-12-22修正: 使い回し対策として使用履歴(data/ai_image_history.json)を使い、
+    ストック全枚を使い切るまで同じ画像を再使用しない。
+    キーワードに合う画像が未使用分にあればそれを優先し、
+    合うものが無ければ未使用分からランダムに選ぶ。
     """
     if not AI_IMAGE_DIR.exists():
         return None
 
-    existing_images = list(AI_IMAGE_DIR.glob("*.jpg")) + list(AI_IMAGE_DIR.glob("*.png"))
+    existing_images = sorted(AI_IMAGE_DIR.glob("*.jpg")) + sorted(AI_IMAGE_DIR.glob("*.png"))
     if not existing_images:
         return None
 
-    # キーワードマッチング
+    history = _load_image_history()
+    used_names = [h.get("file") for h in history if isinstance(h, dict)]
+
+    # 未使用プール: 直近で全枚使い切るまでは再使用しない
+    unused = [p for p in existing_images if p.name not in used_names]
+    if not unused:
+        # 全枚使用済み -> 直近1枚だけを除外してリセット（連続同一画像を防ぐ）
+        last = used_names[-1:] if used_names else []
+        used_names = last
+        unused = [p for p in existing_images if p.name not in used_names] or list(existing_images)
+
+    selected = None
+
+    # キーワードマッチング（未使用プールの中でのみ）
     if tweet_text:
         text_lower = tweet_text.lower()
+        matched = []
         for filename, keywords in THEME_MAPPINGS.items():
             img_path = AI_IMAGE_DIR / filename
-            if img_path.exists():
-                for kw in keywords:
-                    if kw in text_lower:
-                        return str(img_path)
+            if img_path in unused and any(kw in text_lower for kw in keywords):
+                matched.append(img_path)
+        if matched:
+            selected = random.choice(matched)
 
-    # マッチしない場合はランダム
-    selected = random.choice(existing_images)
+    # マッチしない場合は未使用プールからランダム
+    if selected is None:
+        selected = random.choice(unused)
+
+    history.append({"file": selected.name, "ts": int(time.time())})
+    _save_image_history(history)
     return str(selected)
 
 
