@@ -1,17 +1,17 @@
 {
  "bag": [
-  "burger_drummer_rocker.jpg",
   "nabe_rocker.jpg",
   "katsucurry_rocker.jpg",
   "rice_mountain_rocker.jpg",
   "meat_guitar_rocker.jpg",
   "sushi_drummer.jpg"
  ],
- "last": "pizza_surf_bassist.jpg",
+ "last": "burger_drummer_rocker.jpg",
  "history": [
   "gyoza_beer_rockers.jpg",
   "karaage_cheers_rocker.jpg",
   "galaxy_ramen_warrior.jpg",
-  "pizza_surf_bassist.jpg"
+  "pizza_surf_bassist.jpg",
+  "burger_drummer_rocker.jpg"
  ]
 }
