@@ -5,7 +5,9 @@ name: PosiDev Monitor - 無料検索 & メンション監視 & ポジデブ自�
 #    - cron: '0 23 * * *'   # 朝 8:00 JST
 #    - cron: '30 3 * * *'   # 昼 12:30 JST
 #    - cron: '0 12 * * *'   # 夜 21:00 JST
-  workflow_dispatch:
+
+on:
+workflow_dispatch:
 
 permissions:
   issues: write
