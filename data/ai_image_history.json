@@ -1,6 +1,16 @@
 {
- "bag": [],
- "last": "sushi_drummer.jpg",
+ "bag": [
+  "burger_drummer_rocker.jpg",
+  "karaage_cheers_rocker.jpg",
+  "pizza_surf_bassist.jpg",
+  "gyoza_beer_rockers.jpg",
+  "katsucurry_rocker.jpg",
+  "rice_mountain_rocker.jpg",
+  "nabe_rocker.jpg",
+  "meat_guitar_rocker.jpg",
+  "sushi_drummer.jpg"
+ ],
+ "last": "galaxy_ramen_warrior.jpg",
  "history": [
   "gyoza_beer_rockers.jpg",
   "karaage_cheers_rocker.jpg",
@@ -11,6 +21,7 @@
   "katsucurry_rocker.jpg",
   "rice_mountain_rocker.jpg",
   "meat_guitar_rocker.jpg",
-  "sushi_drummer.jpg"
+  "sushi_drummer.jpg",
+  "galaxy_ramen_warrior.jpg"
  ]
 }
