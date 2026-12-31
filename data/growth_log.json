@@ -1,13 +1,6 @@
 {
   "runs": [
     {
-      "date": "2026-11-27 07:57",
-      "followers": 97,
-      "target_likes": 6,
-      "brand_likes": 0,
-      "member_rts": 0
-    },
-    {
       "date": "2026-11-27 22:09",
       "followers": 97,
       "target_likes": 6,
@@ -697,6 +690,13 @@
       "date": "2026-12-31 05:45",
       "followers": 111,
       "target_likes": 5,
+      "brand_likes": 0,
+      "member_rts": 0
+    },
+    {
+      "date": "2026-12-31 20:37",
+      "followers": 0,
+      "target_likes": 0,
       "brand_likes": 0,
       "member_rts": 0
     }
